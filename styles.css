@@ -54,6 +54,18 @@ a {
 
 a:hover { color: var(--accent); }
 
+.link-arrow::before,
+.resume-actions a::after {
+  content: "↗";
+  content: "↗" / "";
+  display: inline-block;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1;
+  transform: scale(0.5);
+  transform-origin: left bottom;
+}
+
 /* Pointer clicks stay quiet; keyboard navigation keeps a visible indicator. */
 :focus:not(:focus-visible) { outline: none; }
 a:focus-visible, summary:focus-visible {
@@ -278,13 +290,11 @@ h1 {
 }
 
 .resume-actions a::after {
-  content: "↗";
   font-size: 14px;
-  line-height: 1;
-  transition: transform 120ms ease;
+  transition: translate 120ms ease;
 }
 
-.resume-actions a:hover::after { transform: translate(2px, -2px); }
+.resume-actions a:hover::after { translate: 2px -2px; }
 
 /* An in-page resume, using the site's quiet editorial typography. */
 .resume-reader {
