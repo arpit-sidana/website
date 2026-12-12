@@ -62,9 +62,8 @@ a:hover { color: var(--accent); }
   font-family: var(--serif);
   font-weight: 400;
   line-height: 1;
-  /* Replace the stroke weight lost when the glyph is scaled down. */
-  -webkit-text-stroke: 0.038em currentColor;
-  transform: scale(0.5);
+  /* Shorten along the shaft while preserving its perpendicular thickness. */
+  transform: rotate(-45deg) scaleX(0.75) rotate(45deg);
   transform-origin: left bottom;
 }
 
