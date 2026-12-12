@@ -111,7 +111,8 @@ a:focus-visible, summary:focus-visible {
 }
 
 h1,
-h2 {
+h2,
+.writing-entry h3 {
   color: var(--ink);
   font-family: var(--serif);
   font-weight: 400;
@@ -503,6 +504,16 @@ h1 {
   display: grid;
 }
 
+.writing-list + .writing-list { margin-top: 18px; }
+
+.writing-platform {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--heading-size);
+  line-height: 1.3;
+}
+
 .writing-entry {
   display: grid;
   grid-template-columns: 34px 1fr;
@@ -519,14 +530,18 @@ h1 {
   font-size: 10px;
 }
 
-.writing-entry h2 {
+.writing-entry h3 {
   margin: 0 0 8px;
   font-size: 19px;
   line-height: 1.3;
 }
 
-.writing-entry h2 a { text-decoration: none; }
-.writing-entry h2 a:hover { text-decoration: underline; }
+.writing-platform a,
+.writing-entry h3 a { text-decoration: none; }
+
+.writing-platform a:hover,
+.writing-entry h3 a:hover { text-decoration: underline; }
+
 .writing-entry > p:last-child { margin: 0; }
 .linked-ending { white-space: nowrap; }
 
@@ -723,7 +738,7 @@ h1 {
     padding: 21px 0;
   }
 
-  .writing-entry h2 { font-size: 18px; }
+  .writing-entry h3 { font-size: 18px; }
 
   .bookshelf-toolbar { flex-direction: column; }
   .book-search-wrap { flex-basis: auto; width: 100%; max-width: 320px; }
