@@ -4,6 +4,11 @@ window.SITE_FEATURES = Object.freeze({
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+  const year = new Date().getFullYear();
+  document.querySelectorAll("[data-copyright-year]").forEach((element) => {
+    element.textContent = year;
+  });
+
   document.querySelectorAll("[data-feature]").forEach((element) => {
     element.hidden = !window.SITE_FEATURES[element.dataset.feature];
   });
