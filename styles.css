@@ -55,7 +55,7 @@ a {
 a:hover { color: var(--accent); }
 
 .link-arrow::before,
-.resume-actions a::after {
+.resume-actions button::after {
   content: "↗";
   content: "↗" / "";
   display: inline-block;
@@ -279,7 +279,12 @@ h1 {
   gap: 7px;
 }
 
-.resume-actions a {
+.resume-actions button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
   display: inline-flex;
   gap: 9px;
   align-items: center;
@@ -290,12 +295,39 @@ h1 {
   white-space: nowrap;
 }
 
-.resume-actions a::after {
+.resume-actions button::after {
   font-size: 14px;
   transition: translate 120ms ease;
 }
 
-.resume-actions a:hover::after { translate: 2px -2px; }
+.resume-actions button:hover::after { translate: 2px -2px; }
+
+#pdf-gate {
+  width: min(390px, calc(100% - 32px));
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--page);
+}
+#pdf-gate::backdrop { background: rgb(0 0 0 / 35%); }
+#pdf-gate h2 { margin: 0 0 20px; font: 24px var(--serif); }
+#pdf-gate label, #pdf-gate p { font-size: 14px; }
+#pdf-gate p { margin: 8px 0 0; color: var(--text); }
+#pdf-gate input, #pdf-gate button {
+  font: 16px var(--serif);
+  padding: 10px 12px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+}
+#pdf-gate input { width: 100%; margin-top: 6px; }
+#pdf-gate #pdf-error { color: #a3271c; }
+#pdf-gate input[aria-invalid] { border-color: #a3271c; }
+#pdf-gate footer { display: flex; flex-wrap: wrap; justify-content: end; gap: 10px; margin-top: 24px; }
+#pdf-gate button { cursor: pointer; }
+#pdf-gate button[type="submit"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
 
 /* An in-page resume, using the site's quiet editorial typography. */
 .resume-reader {

@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles-793a9d7b45c1.css">
+  <link rel="stylesheet" href="styles-321b0600129b.css">
   <script src="site-config.js" defer></script>
 </head>
 <body>
@@ -32,8 +32,19 @@
       <div><p class="section-number">01</p><h2 id="resume-heading">Resume</h2>
       <p>AI and technical product management, from 0 → 1 to enterprise scale.</p></div>
       <div class="resume-actions">
-      <a href="assets/documents/arpit-sidana-resume.pdf?v=20261018" target="_blank" rel="noopener">view PDF</a>
-      <a href="assets/documents/arpit-sidana-resume.pdf?v=20261018" download="Arpit-Sidana-Resume.pdf">download PDF</a></div></div>
+      <button type="button" aria-haspopup="dialog" disabled>view PDF</button>
+      <button type="button" aria-haspopup="dialog" disabled>download PDF</button></div></div>
+      <noscript>Enable JavaScript to view or download the PDF.</noscript>
+      <dialog id="pdf-gate" aria-labelledby="pdf-title" data-pdf="assets/documents/arpit-sidana-resume.pdf?v=20261018" data-download="Arpit-Sidana-Resume.pdf">
+      <form method="dialog" autocomplete="off" novalidate>
+      <h2 id="pdf-title">Resume PDF</h2>
+      <label for="pdf-email">Email address</label>
+      <input id="pdf-email" type="email" required autofocus aria-describedby="pdf-error pdf-note" placeholder="name@company.com">
+      <p id="pdf-error" role="alert"></p>
+      <p id="pdf-note">Your email is checked on this device and isn’t saved or sent.</p>
+      <footer><button type="button">Cancel</button><button type="submit">Continue</button></footer>
+      </form></dialog>
+      <script defer src="resume-gate.js"></script>
       <div class="resume-reader">
       <p class="resume-hint">Expand a section or project to explore the details.</p>
       <div class="resume-content">
